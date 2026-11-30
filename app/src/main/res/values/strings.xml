@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Monitor de Dados</string>
+    <string name="tile_label">Consumo de dados</string>
+    <string name="widget_label">Consumo de dados</string>
+    <string name="widget_desc">Consumo de dados móveis de hoje e do ciclo</string>
+    <string name="access_text">Para ler o consumo, o app precisa do \"Acesso ao uso\". Toque no botão, encontre Monitor de Dados na lista e ative.</string>
+    <string name="xiaomi_text">No Xiaomi/HyperOS, ative o Início automático e deixe a bateria do app Sem restrições. Senão o sistema fecha o app e o número da barra para de atualizar.</string>
+</resources>
