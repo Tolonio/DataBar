@@ -1,30 +1,72 @@
 # Monitor de Dados
 
-App Android que mostra o consumo de **dados móveis** onde dá para ver rápido:
+**See your mobile data usage at a glance — in the status bar, on a home-screen widget and in Quick Settings.**
+Free, open source, no ads, and **no internet permission at all**.
 
-- **Barra superior:** um ícone com o total (ex.: `35G` no ciclo ou `1,2G` hoje) e uma notificação fixa com hoje, ciclo, % do plano e dias até renovar.
-- **Widget** na tela inicial, com o consumo de hoje, o do ciclo e uma barra do plano.
-- **Bloco no centro de controle** (junto do Wi‑Fi e dos Dados móveis), por exemplo "1,20 GB hoje".
-- No app: tamanho do plano, dia em que renova, **alertas em 80% e 100%** e lista dos apps que mais gastaram.
+**Veja o consumo de dados móveis sem abrir as configurações — na barra superior, num widget e no centro de controle.**
+Grátis, código aberto, sem anúncios e **sem permissão de internet**.
 
-Os números vêm do mesmo registro que o Android usa em Configurações → Uso de dados (`NetworkStatsManager`). Funciona no Android 10 ou mais novo (Xiaomi/HyperOS, Samsung, Motorola...).
+[⬇️ Download APK](../../releases/tag/latest) · Android 10+ · Feito/tested on Xiaomi Redmi (HyperOS), works on any Android
 
-## Instalar
+---
 
-1. Abra a release [`latest`](../../releases/tag/latest) no celular (logado no GitHub) e baixe o `MonitorDados.apk`.
-2. Instale e permita "instalar apps desconhecidos" para o navegador, se o celular pedir.
-3. Abra o app → **Liberar acesso ao uso** → ative *Monitor de Dados*.
-4. Aceite as notificações. Preencha o plano e o dia de renovação e toque em **Salvar**.
+## Por que / Why
 
-Cada push na `main` gera um APK novo pelo GitHub Actions. Ele instala por cima do anterior porque a assinatura é sempre a mesma.
+Phones like Xiaomi (HyperOS) show only the *speed* in the status bar — the amount you've already used this month is buried in Settings → Data usage. This app puts that number where you can see it.
+
+O HyperOS mostra só a *velocidade* na barra; o total gasto no mês fica escondido em Configurações → Uso de dados. Este app põe esse número à vista.
+
+## Recursos / Features
+
+| | |
+|---|---|
+| 🔢 **Barra superior** | Ícone com o total (`35G` no ciclo ou `1,2G` hoje) + notificação fixa com hoje, ciclo, % do plano e dias até renovar |
+| 🧩 **Widget** | Hoje, ciclo e barra do plano na tela inicial |
+| ⚡ **Bloco no centro de controle** | "1,20 GB hoje" ao lado do Wi‑Fi e dos Dados móveis |
+| ⭕ **Tela principal** | Anel do plano, previsão para o fim do ciclo, gráfico dos últimos 7 dias e ranking de apps com ícone |
+| 🔔 **Alertas** | Aviso em 80% e 100% do plano |
+| 📅 **Ciclo do plano** | Escolha o tamanho do plano e o dia em que ele renova |
+
+- **Status-bar counter**: a live icon with your cycle or daily total, plus an ongoing notification with details.
+- **Home-screen widget** and **Quick Settings tile**.
+- **Main screen**: plan ring, end-of-cycle forecast, 7-day chart, per-app ranking with icons.
+- **80% / 100% alerts**, custom plan size and billing day.
+
+## Privacidade / Privacy
+
+O app lê os mesmos números que o Android já guarda (`NetworkStatsManager`) e **não tem permissão de internet**: nada sai do celular. Ele pede só o *Acesso ao uso* (para ler o consumo) e notificações.
+
+The app reads the counters Android already keeps (`NetworkStatsManager`) and **does not request the INTERNET permission** — nothing leaves your phone. It only needs *Usage access* and notifications.
+
+## Instalar / Install
+
+1. Baixe o `MonitorDados.apk` da [release mais recente](../../releases/tag/latest) e instale.
+2. Abra o app → **Liberar acesso ao uso** → ative *Monitor de Dados*.
+3. Toque na ⚙️, informe o plano (GB) e o dia de renovação.
+
+**Pelo PC (Windows):** com o celular no cabo e a depuração USB ligada, rode `instalar-no-celular.bat`. Ele instala o app e já libera as permissões.
 
 ### Xiaomi / HyperOS
-- No app, toque em **Início automático** e ative o Monitor de Dados.
-- Toque em **Bateria sem restrições** e permita.
-- Se o número não aparecer na barra, ative os ícones de notificação nas configurações da barra de status.
-- Widget: segure a tela inicial → Widgets → *Consumo de dados*.
-- Bloco: abra o centro de controle → editar → arraste *Consumo de dados*.
+Ative **Início automático** e deixe a bateria do app **Sem restrições** (há botões para isso nos ajustes do app); senão o sistema fecha o app e o número para de atualizar. Se o número não aparecer na barra, ative os ícones de notificação nas configurações da barra de status.
 
-## Observações
-- Pode haver uma pequena diferença em relação ao contador da Xiaomi: o app usa 1 GB = 1024 MB, e o sistema às vezes demora alguns minutos para registrar o consumo.
-- `keystore/debug.keystore` é uma chave só de testes (senha `android`). Para publicar na Play Store, gere uma chave própria e guarde-a fora do repositório.
+## Compilar / Build
+
+Kotlin puro, sem bibliotecas além do Android SDK.
+
+```bash
+./gradlew assembleRelease
+```
+
+Cada push na `main` gera o APK pelo GitHub Actions e atualiza a release `latest`.
+Every push to `main` builds the APK on GitHub Actions and updates the `latest` release.
+
+> A pequena diferença em relação ao contador do sistema é normal: o app usa 1 GB = 1024 MB.
+
+## Contribuir / Contributing
+
+Issues e pull requests são bem-vindos — especialmente traduções e testes em outras marcas (Samsung, Motorola, Pixel).
+Issues and PRs welcome — especially translations and testing on other brands.
+
+## Licença / License
+
+[MIT](LICENSE) © João Antônio Toledo Rodrigues
