@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title Instalar Monitor de Dados no celular
+title Instalar DataBar no celular
 cd /d "%~dp0"
 set "ADB="
 where adb >nul 2>nul && set "ADB=adb"
@@ -17,7 +17,7 @@ echo.
 echo Conecte o celular no cabo USB. Se aparecer "Permitir depuracao USB?", toque em Permitir.
 "%ADB%" wait-for-device
 echo Instalando...
-"%ADB%" install -r "%~dp0MonitorDados.apk"
+"%ADB%" install -r "%~dp0DataBar.apk"
 if errorlevel 1 goto falhou
 echo Liberando acesso ao uso, notificacoes e bateria...
 "%ADB%" shell appops set com.tolonio.monitordados GET_USAGE_STATS allow
@@ -25,7 +25,7 @@ echo Liberando acesso ao uso, notificacoes e bateria...
 "%ADB%" shell dumpsys deviceidle whitelist +com.tolonio.monitordados
 "%ADB%" shell am start -n com.tolonio.monitordados/.MainActivity
 echo.
-echo Pronto! O Monitor de Dados ja abriu no celular.
+echo Pronto! O DataBar ja abriu no celular.
 pause
 exit /b 0
 :falhou

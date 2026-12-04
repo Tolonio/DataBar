@@ -1,4 +1,4 @@
-# Monitor de Dados — design
+# DataBar — design
 
 **Por quê:** o HyperOS mostra só a velocidade na barra, e o total gasto fica escondido em Configurações → Uso de dados. A ideia é ver o consumo em um relance.
 

@@ -1,4 +1,4 @@
-# Monitor de Dados
+# DataBar 📶
 
 **See your mobile data usage at a glance — in the status bar, on a home-screen widget and in Quick Settings.**
 Free, open source, no ads, and **no internet permission at all**.
@@ -40,8 +40,8 @@ The app reads the counters Android already keeps (`NetworkStatsManager`) and **d
 
 ## Instalar / Install
 
-1. Baixe o `MonitorDados.apk` da [release mais recente](../../releases/tag/latest) e instale.
-2. Abra o app → **Liberar acesso ao uso** → ative *Monitor de Dados*.
+1. Baixe o `DataBar.apk` da [release mais recente](../../releases/tag/latest) e instale.
+2. Abra o app → **Liberar acesso ao uso** → ative *DataBar*.
 3. Toque na ⚙️, informe o plano (GB) e o dia de renovação.
 
 **Pelo PC (Windows):** com o celular no cabo e a depuração USB ligada, rode `instalar-no-celular.bat`. Ele instala o app e já libera as permissões.

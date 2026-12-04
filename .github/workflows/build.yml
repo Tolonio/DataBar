@@ -22,16 +22,16 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
-          cp app/build/outputs/apk/release/app-release.apk MonitorDados.apk
+          cp app/build/outputs/apk/release/app-release.apk DataBar.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: MonitorDados
-          path: MonitorDados.apk
+          name: DataBar
+          path: DataBar.apk
       - name: Publicar na release "latest"
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest MonitorDados.apk \
-            --title "Monitor de Dados (última versão)" \
+          gh release create latest DataBar.apk \
+            --title "DataBar (última versão)" \
             --notes "APK gerado automaticamente a partir do commit ${GITHUB_SHA::7}."

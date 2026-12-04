@@ -4,6 +4,6 @@ local.properties
 .idea/
 *.iml
 .DS_Store
-MonitorDados.apk
+DataBar.apk
 platform-tools/
 platform-tools.zip
