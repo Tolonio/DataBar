@@ -46,6 +46,18 @@ The app reads the counters Android already keeps (`NetworkStatsManager`) and **d
 
 **Pelo PC (Windows):** com o celular no cabo e a depuração USB ligada, rode `instalar-no-celular.bat`. Ele instala o app e já libera as permissões.
 
+### Ativar o modo desenvolvedor (para instalar pelo PC)
+
+A opção vem escondida. Só precisa fazer uma vez:
+
+1. **Configurações → Sobre o telefone.**
+2. Toque **7 vezes seguidas** em **Versão do HyperOS** (Xiaomi) ou **Número da versão** (outras marcas; na Samsung fica em *Informações do software*). No fim aparece "Você agora é um desenvolvedor".
+3. Abra **Opções do desenvolvedor**: no Xiaomi em *Configurações → Configurações adicionais*; nas outras marcas em *Configurações → Sistema*.
+4. Ative **Depuração USB**. No Xiaomi, ative também **Instalar via USB**. Ele pode pedir que você esteja logado na conta Mi e com os dados móveis ligados.
+5. Conecte o cabo e, quando o celular perguntar **"Permitir depuração USB?"**, marque *Sempre permitir* e toque em **Permitir**.
+
+**Enabling developer mode (to install from a PC):** Settings → About phone → tap *OS version* / *Build number* 7 times → open *Developer options* (Xiaomi: Additional settings; others: System) → turn on **USB debugging** (Xiaomi: also **Install via USB**) → plug in the cable and allow the prompt.
+
 ### Xiaomi / HyperOS
 Ative **Início automático** e deixe a bateria do app **Sem restrições** (há botões para isso nos ajustes do app); senão o sistema fecha o app e o número para de atualizar. Se o número não aparecer na barra, ative os ícones de notificação nas configurações da barra de status.
 
