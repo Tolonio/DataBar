@@ -11,8 +11,8 @@ android {
         applicationId = "com.tolonio.monitordados"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     // Chave fixa (só para testes) para que cada APK novo instale por cima do anterior.

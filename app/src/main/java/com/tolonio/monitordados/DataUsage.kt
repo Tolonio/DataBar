@@ -28,7 +28,7 @@ data class Snapshot(
     }
 }
 
-data class AppUsage(val name: String, val bytes: Long)
+data class AppUsage(val name: String, val bytes: Long, val pkg: String? = null)
 
 object DataUsage {
     private const val GB = 1024.0 * 1024 * 1024
@@ -125,14 +125,30 @@ object DataUsage {
             return emptyList()
         }
         val pm = ctx.packageManager
-        val named = HashMap<String, Long>()
+        val named = LinkedHashMap<String, Long>()
+        val pkgOf = HashMap<String, String?>()
         for ((uid, bytes) in totals) {
             val name = appName(pm, uid)
             named[name] = (named[name] ?: 0L) + bytes
+            if (!pkgOf.containsKey(name)) {
+                pkgOf[name] = if (uid >= Process.FIRST_APPLICATION_UID) pm.getPackagesForUid(uid)?.firstOrNull() else null
+            }
         }
         return named.filter { it.value > 0 }
-            .map { AppUsage(it.key, it.value) }
+            .map { AppUsage(it.key, it.value, pkgOf[it.key]) }
             .sortedByDescending { it.bytes }
+    }
+
+    /** Consumo de cada um dos últimos [days] dias (o último é hoje). */
+    fun lastDays(ctx: Context, days: Int): List<Pair<Long, Long>> {
+        val today = startOfToday()
+        val now = System.currentTimeMillis()
+        return (days - 1 downTo 0).map { back ->
+            val c = Calendar.getInstance().apply { timeInMillis = today; add(Calendar.DAY_OF_MONTH, -back) }
+            val start = c.timeInMillis
+            c.add(Calendar.DAY_OF_MONTH, 1)
+            start to mobileBytes(ctx, start, minOf(c.timeInMillis, now))
+        }
     }
 
     private fun appName(pm: PackageManager, uid: Int): String = when {
